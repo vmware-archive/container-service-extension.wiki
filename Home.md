@@ -1,5 +1,3 @@
-Welcome to the container-service-extension wiki!
-
 ## Installation
 
 Login to vCloud Director web console as the system administrator:
