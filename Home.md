@@ -1,27 +1,5 @@
 ## Installation
 
-### Templates
-
-Locally, create a common template for kubernetes master and node VMs.
-
-The creation of the template requires [packer](https://packer.io) and [VMware Fusion](https://www.vmware.com/products/fusion.html) for macOS, [VMware Workstation for Windows](https://www.vmware.com/products/workstation.html) or [VMware Workstation for Linux](https://www.vmware.com/products/workstation-for-linux.html). It is also possible to build the template using [VMware vSphere Hypervisor](https://www.vmware.com/products/vsphere-hypervisor.html) as described [here](https://www.packer.io/docs/builders/vmware-iso.html#building-on-a-remote-vsphere-hypervisor).
-
-``` shell
-$ packer build kubernetes.json
-```
-
-On vCloud Director, create a public catalog, shared with all the organizations, and upload the template generated in the previous step. It requires [VMware OVF Tool](https://www.vmware.com/support/developer/ovf/).
-The vCloud Director [documentation](http://pubs.vmware.com/vcd-820/topic/com.vmware.vcloud.admin.doc/GUID-E9DCA194-992A-437A-8A5D-3241352BBD16.html) provides information about sharing a catalog for all organizations.
-
-
-``` shell
-$ cd output-kubernetes
-
-$ ovftool --allowExtraConfig --acceptAllEulas --diskMode=thin kubernetes.vmx \  
-  'vcloud://user:password@vcd.vmware.com?org=org1&catalog=cse-catalog&vappTemplate=kubernetes.ova'
-```
-
-
 ### Install and Configure
 
 Login to vCloud Director web console as the system administrator:
@@ -56,8 +34,6 @@ $ cse check config.yml
 Connection to RabbitMQ (rmq.vmware.com:5672): ✔
 Connection to vCloud Director (vcd.vmware.com:443): ✔
   login to 'System' org: ✔
-  found master template (cse-catalog, kubernetes.ova): ✔
-  found node template (cse-catalog, kubernetes.ova): ✔
 ```
 
 Under the ``scripts`` folder, execute the ``register_extension.py`` scripts as follows:
