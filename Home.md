@@ -75,6 +75,7 @@ Check that the extension has been registered:
 
 ```shell
 $ vcd system extension list
+
 enabled    exchange    isAuthorizationEnabled    name    namespace      priority  routingKey
 ---------  ----------  ------------------------  ------  -----------  ----------  ------------
 true       vcdext      false                     cse     cse                   0  cse
