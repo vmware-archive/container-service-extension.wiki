@@ -17,13 +17,32 @@ Login to vCloud Director web console as the system administrator:
   - click on 'Test AMQP Connection', it should reply with 'AMQP Connection Succeeded'
   - click on 'Apply'
 
-Install the package:
+Install and validate the package:
 
 ```shell
 $ pip install --user container-service-extension
 
+$ cse version
+```
+
+Update an existing installation:
+
+``` shell
+$ pip install --user container-service-extension --upgrade
+```
+
+To install the latest development version:
+
+``` shell
+$ pip install --user container-service-extension --upgrade --pre
+```
+
+Create sample configuration:
+
+```shell
 $ cse init
 ```
+
 Edit file `config.yml` and provide the values for your vCloud Director installation.
 
 Validate the configuration:
