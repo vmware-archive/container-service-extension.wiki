@@ -1,21 +1,6 @@
 ## Installation
 
-### Install and Configure
-
-Login to vCloud Director web console as the system administrator:
-
-- go to System -> Administration -> System Settings -> Extensibility
-- in AMQP Broker Settings, set:
-    - AMQP Host: amqp.vmware.com
-    - AMQP Port: 5672
-    - Exchange: vcdext
-    - vHost: /
-    - Prefix: vcd
-    - SSL: Use SSL unchecked
-    - User Name: guest
-    - Password: guest
-  - click on 'Test AMQP Connection', it should reply with 'AMQP Connection Succeeded'
-  - click on 'Apply'
+### Install the package
 
 Install and validate the package:
 
@@ -37,6 +22,53 @@ To install the latest development version:
 $ pip install --user container-service-extension --upgrade --pre
 ```
 
+### Configure AMQP on vCloud Director
+
+Using `vcd-cli`, configure AMQP. Log in as the system administrator:
+
+```shell
+$ vcd login vcd.vmware.com System administrator --password 'p@$$w0rd'
+```
+
+Retrieve the current AMQP settings and save to a local file:
+
+```shell
+$ vcd -j system amqp info > amqp-config.json
+```
+
+Edit the `amqp-config.json` file:
+
+```json
+{
+    "AmqpExchange": "vcdext",
+    "AmqpHost": "amqp.vmware.com",
+    "AmqpPort": "5672",
+    "AmqpPrefix": "vcd",
+    "AmqpSslAcceptAll": "false",
+    "AmqpUseSSL": "false",
+    "AmqpUsername": "guest",
+    "AmqpVHost": "/"
+}
+```
+
+Test the new AMQP configuration:
+
+```shell
+$ vcd system amqp test amqp-config.json --password guest
+
+The configuration is valid.
+```
+
+Set the new AMQP configuration:
+
+```shell
+$ vcd system amqp set amqp-config.json --password guest
+
+Updated AMQP configuration.
+```
+
+### Define the CSE Configuration
+
 Create sample configuration:
 
 ```shell
@@ -56,15 +88,9 @@ Connection to vCloud Director (vcd.vmware.com:443): success
 Connection to vCenter Server (vcs.vmware.com:443): success
 ```
 
+### Complete Configuration on vCloud Director
+
 Using `vcd-cli`, register the extension on vCloud Director.
-
-Log in as the system administrator:
-
-```shell
-$ vcd login vcd.vmware.com System administrator --password 'p@$$w0rd'
-```
-
-Register the extension:
 
 ```shell
 $ vcd system extension register cse cse cse vcdext '/api/cluster, /api/cluster/.*, /api/cluster/.*/.*'
@@ -78,6 +104,21 @@ $ vcd system extension list
 enabled    exchange    isAuthorizationEnabled    name    namespace      priority  routingKey
 ---------  ----------  ------------------------  ------  -----------  ----------  ------------
 true       vcdext      false                     cse     cse                   0  cse
+```
+
+```shell
+$  vcd system extension info cse
+
+property                value
+----------------------  ------------------------------------
+enabled                 true
+exchange                vcdext
+id                      a5625825-d703-4f8c-b221-f41b7843979f
+isAuthorizationEnabled  false
+name                    cse
+namespace               cse
+priority                0
+routingKey              cse
 ```
 
 ## Running the extension
