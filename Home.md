@@ -38,7 +38,7 @@ $ vcd -j system amqp info > amqp-config.json
 
 Edit the `amqp-config.json` file:
 
-```json
+```javascript
 {
     "AmqpExchange": "vcdext",
     "AmqpHost": "amqp.vmware.com",
