@@ -1,6 +1,6 @@
 ## Installation
 
-### Install the package
+### Install the Package
 
 Install and validate the package:
 
@@ -22,12 +22,14 @@ To install the latest development version:
 $ pip install --user container-service-extension --upgrade --pre
 ```
 
-### Configure AMQP on vCloud Director
+### Configure vCloud Director AMQP Settings
 
 Using `vcd-cli`, configure AMQP. Log in as the system administrator:
 
 ```shell
 $ vcd login vcd.vmware.com System administrator --password 'p@$$w0rd'
+
+administrator logged in, org: 'System', vdc: ''
 ```
 
 Retrieve the current AMQP settings and save to a local file:
@@ -88,12 +90,14 @@ Connection to vCloud Director (vcd.vmware.com:443): success
 Connection to vCenter Server (vcs.vmware.com:443): success
 ```
 
-### Complete Configuration on vCloud Director
+### Complete vCloud Director Configuration
 
-Using `vcd-cli`, register the extension on vCloud Director.
+Using `vcd-cli`, register the extension in vCloud Director.
 
 ```shell
 $ vcd system extension register cse cse cse vcdext '/api/cluster, /api/cluster/.*, /api/cluster/.*/.*'
+
+Extension registered.
 ```
 
 Check that the extension has been registered:
