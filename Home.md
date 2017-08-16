@@ -2,8 +2,6 @@
 
 ### Install the Package
 
-Install and validate the package:
-
 ```shell
 $ pip install --user container-service-extension
 
