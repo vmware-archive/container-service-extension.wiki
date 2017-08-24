@@ -1,5 +1,19 @@
 ## Installation
 
+The installation process includes the following steps to be completed as the vCloud Director system administrator:
+
+- download the `CSE` software package
+- create vApp templates from provided scripts
+- upload templates to vCloud Director
+- register the `CSE` service extension in vCloud Director
+- edit and validate `CSE` configuration settings
+- start `CSE`
+
+vCloud Director tenants just need to:
+
+- install `vcd-cli` and `kubectl` on their client computer
+- start using `CSE` and `kubernetes`
+
 ### Install the Package
 
 ```shell
