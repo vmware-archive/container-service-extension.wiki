@@ -86,7 +86,7 @@ Updated AMQP configuration.
 Create sample configuration:
 
 ```shell
-$ cse init
+$ cse sample-config > config.yml
 ```
 
 Edit file `config.yml` and provide the values for your vCloud Director installation.
@@ -97,9 +97,9 @@ Validate the configuration:
 $ cse check config.yml
 
 Connection to AMQP server (amqp.vmware.com:5672): success
-Connection to vCloud Director (vcd.vmware.com:443): success
-  login to 'System' org: success
-Connection to vCenter Server (vcs.vmware.com:443): success
+Connection to vCloud Director as system administrator (vcd.vmware.com:443): success
+Connection to vCenter Server as administrator@vsphere.local (vcenter.vmware.com:443): success
+The configuration is valid.
 ```
 
 ### Complete vCloud Director Configuration
