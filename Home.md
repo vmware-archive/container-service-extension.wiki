@@ -5,7 +5,7 @@ The installation process includes the following steps to be completed as the vCl
 - download the `CSE` software package
 - create vApp templates from provided scripts
 - upload templates to vCloud Director
-- register the `CSE` service extension in vCloud Director
+- register the `CSE` service extension with vCloud Director
 - edit and validate `CSE` configuration settings
 - start `CSE`
 
