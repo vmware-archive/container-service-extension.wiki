@@ -34,7 +34,7 @@ To install the latest development version:
 $ pip install --user container-service-extension --upgrade --pre
 ```
 
-### Create and upload templates to vCloud Director
+### Create and Upload Templates to vCloud Director
 
 See [teplates](https://github.com/vmware/container-service-extension/blob/master/templates/README.md) for instructions on how to create and upload the required templates.
 
@@ -144,7 +144,7 @@ priority                0
 routingKey              cse
 ```
 
-## Running the extension
+## Running the Extension
 
 Start the service with the command below. Output log is appended to file `cse.log`
 
@@ -152,7 +152,7 @@ Start the service with the command below. Output log is appended to file `cse.lo
 $ cse run config.yml
 ```
 
-## Using the Container service
+## Using the Container Service
 
 Once installed, the container service extension can be used by tenants to create kubernetes clusters on demand.
 
