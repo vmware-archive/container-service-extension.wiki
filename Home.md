@@ -34,6 +34,10 @@ To install the latest development version:
 $ pip install --user container-service-extension --upgrade --pre
 ```
 
+### Create and upload templates to vCloud Director
+
+See [teplates](https://github.com/vmware/container-service-extension/blob/master/templates/README.md) for instructions on how to create and upload the required templates.
+
 ### Configure vCloud Director AMQP Settings
 
 Using `vcd-cli`, configure AMQP. Log in as the system administrator:
@@ -98,6 +102,9 @@ $ cse check config.yml
 
 Connection to AMQP server (amqp.vmware.com:5672): success
 Connection to vCloud Director as system administrator (vcd.vmware.com:443): success
+Find catalog 'cse': success
+Find master template 'k8s-u.ova': success
+Find node template 'k8s-u.ova': success
 Connection to vCenter Server as administrator@vsphere.local (vcenter.vmware.com:443): success
 The configuration is valid.
 ```
@@ -143,4 +150,34 @@ Start the service with the command below. Output log is appended to file `cse.lo
 
 ```shell
 $ cse run config.yml
+```
+
+## Using the Container service
+
+Once installed, the container service extension can be used by tenants to create kubernetes clusters on demand.
+
+```shell
+# create cluster c1 with a master and two nodes
+$ vcd cluster create c1
+
+# list available clusters
+$ vcd cluster list
+
+# retrieve cluster config
+$ vcd cluster config c1 > ~/kubeconfig.yml
+
+# check cluster configuration
+$ export KUBECONFIG=~/kubeconfig.yml
+
+$ kubectl get nodes
+
+# deploy kubernetes dashboard
+$ kubectl create -f https://git.io/kube-dashboard
+
+$ kubectl proxy &
+
+$ open http://127.0.0.1:8001/ui
+
+# delete cluster when no longer needed
+$ vcd cluster delete c1
 ```
