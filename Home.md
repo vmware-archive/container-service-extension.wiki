@@ -157,7 +157,7 @@ $ cse run config.yml
 Once installed, the container service extension can be used by tenants to create kubernetes clusters on demand.
 
 ```shell
-# create cluster c1 with a master and two nodes
+# create cluster c1 with one master and two nodes
 $ vcd cluster create c1
 
 # list available clusters
