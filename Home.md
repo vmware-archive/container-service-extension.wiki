@@ -25,13 +25,13 @@ $ cse version
 Update an existing installation:
 
 ``` shell
-$ pip install --user container-service-extension --upgrade
+$ pip install --user container-service-extension --upgrade --no-cache
 ```
 
 To install the latest development version:
 
 ``` shell
-$ pip install --user container-service-extension --upgrade --pre
+$ pip install --user container-service-extension --upgrade --pre --no-cache
 ```
 
 ### Create and Upload Templates to vCloud Director
